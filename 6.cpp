@@ -4,28 +4,28 @@
 using namespace std;
 
 string convert(string s, int numRows) {
-    int i, j, k, len = s.size();
-    string r = "";
-    int d = numRows - 1, 
-        step = (d < 1) ?  1 : d * 2;
+    int len = s.size();
+    if (numRows <= 1 || numRows >= len) return s;
+
+    int i, j;
+    string r; r.reserve(len);
+    int step = (numRows - 1) * 2;
+    int diag;
+
     for (i=0; i<numRows; i++){
-        j = i;
-        while (j < len){
+        for (j = i; j<len; j+=step){
             r += s[j];
-            if (d > 0 && i % d != 0){
-                k = j + step - i*2;
-                if(k < len){
-                    r += s[k];
-                }
-            }
-            j += step;
+            
+            diag= j + step - 2*i;;
+            if(i != 0 && i != numRows - 1 && diag < len)
+                r += s[diag];
         }
     }
     return r;
 }
 
 int main(){
-    string tc = "A";
-    cout << convert(tc, 1);
+    string tc = "PAYPALISHIRING";
+    cout << convert(tc, 4);
     return 0;
 }
